@@ -25,7 +25,17 @@ function App() {
       reconnectTimerRef.current = null;
     }
 
-    const wsUrl = `ws://${window.location.hostname}:5000`;
+    // Determine WebSocket URL based on environment
+    let wsUrl: string;
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      // Local development
+      wsUrl = `ws://localhost:5000`;
+    } else {
+      // Production on Railway - use the backend service domain
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      wsUrl = `${protocol}//fullstackintern-production-b769.up.railway.app`;
+    }
+    
     console.log(`Connecting to WebSocket at: ${wsUrl}`);
     const socket = new WebSocket(wsUrl);
     wsRef.current = socket;
@@ -316,3 +326,4 @@ function App() {
 }
 
 export default App;
+
