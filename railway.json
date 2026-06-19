@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schema.railway.app/railway.json",
+  "services": {
+    "backend": {
+      "root": "/backend",
+      "startCommand": "npm start"
+    },
+    "frontend": {
+      "root": "/frontend",
+      "buildCommand": "npm run build",
+      "startCommand": "npm run preview"
+    }
+  }
+}
